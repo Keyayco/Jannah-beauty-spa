@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Italiana&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 18 16 14;
+  --surface: 24 22 20;
+  --surface-2: 30 27 24;
+  --text: 245 240 232;
+  --muted: 198 186 171;
+  --gold: 214 179 103;
+  --sand: 214 204 191;
+  --line: 255 255 255;
+  --shadow: 0 0 0;
+
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body;
+    background: radial-gradient(1200px 700px at 20% 10%, rgba(214, 179, 103, 0.10), transparent 55%),
+      radial-gradient(900px 600px at 80% 30%, rgba(214, 204, 191, 0.10), transparent 60%),
+      linear-gradient(180deg, rgb(var(--bg)) 0%, rgb(10 9 8) 100%);
+    color: rgb(var(--text));
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(214, 179, 103, 0.35);
+    color: rgb(var(--text));
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(214, 179, 103, 0.6);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .grain {
+    background-image: radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.08) 0.6px, transparent 0.6px);
+    background-size: 3px 3px;
+    mix-blend-mode: overlay;
+    opacity: 0.35;
+    filter: contrast(120%) brightness(120%);
+    animation: grainMove 8s steps(10) infinite;
+  }
+
+  .mask-fade-y {
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+  }
+
+  @keyframes grainMove {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    25% {
+      transform: translate3d(-2%, -3%, 0);
+    }
+    50% {
+      transform: translate3d(1%, -1%, 0);
+    }
+    75% {
+      transform: translate3d(3%, 2%, 0);
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
